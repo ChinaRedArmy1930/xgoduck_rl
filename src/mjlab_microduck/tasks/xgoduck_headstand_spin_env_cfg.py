@@ -417,8 +417,9 @@ def make_xgoduck_headstand_spin_env_cfg(play: bool = False) -> ManagerBasedRlEnv
     cfg.viewer.body_name = "trunk_base"
     cfg.episode_length_s = EPISODE_LENGTH_S
 
-    # 强化接触求解器，保证头顶高速旋转接触稳定、不炸 NaN
-    cfg.sim.nconmax = 200
+    # 平地倒立单点接触只需少量接触/约束槽，大幅降低显存占用（兼容 Colab T4 15GB 显存）
+    cfg.sim.nconmax = 50
+    cfg.sim.njmax = 300
     cfg.sim.mujoco.iterations = 30
     cfg.sim.mujoco.ls_iterations = 50
 
