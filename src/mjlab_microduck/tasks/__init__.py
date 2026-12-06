@@ -794,6 +794,20 @@ register_mjlab_task(
 )
 
 
+from .xgoduck_headstand_spin_env_cfg import (
+    XgoduckHeadstandSpinRlCfg,
+    make_xgoduck_headstand_spin_env_cfg,
+)
+
+register_mjlab_task(
+    task_id="Mjlab-HeadstandSpin-Flat-XgoDuck",
+    env_cfg=make_xgoduck_headstand_spin_env_cfg(),
+    play_env_cfg=make_xgoduck_headstand_spin_env_cfg(play=True),
+    rl_cfg=XgoduckHeadstandSpinRlCfg,
+    runner_cls=MicroduckOnPolicyRunner,
+)
+
+
 from mjlab_microduck.play_hook import maybe_inject_latest_checkpoint
 
 # After all task ids are registered: `play TASK` with no checkpoint flag
